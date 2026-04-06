@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Família Dantas | Exclusive Shop</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --bg: #050a15;
+            --accent: #ff4d22;
+            --card-bg: rgba(255, 255, 255, 0.04);
+            --border: rgba(255, 255, 255, 0.1);
+            --text-main: #ffffff;
+            --text-dim: #94a3b8;
+        }
+
+        body {
+            margin: 0; font-family: 'Inter', sans-serif;
+            background: var(--bg); color: var(--text-main);
+            background-image: radial-gradient(circle at 0% 0%, #1e293b 0%, transparent 50%);
+            min-height: 100vh; padding-bottom: 120px;
+        }
+
+        .container { width: 92%; max-width: 480px; margin: auto; padding-top: 30px; }
+
+        .glass-card {
+            background: var(--card-bg); backdrop-filter: blur(25px);
+            border: 1px solid var(--border); border-radius: 28px; padding: 25px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4); text-align: center;
+        }
+
+        input {
+            width: 100%; padding: 16px; margin-bottom: 12px;
+            background: rgba(0,0,0,0.3); border: 1px solid var(--border);
+            border-radius: 14px; color: white; box-sizing: border-box; outline: none;
+        }
+
+        .btn-main {
+            width: 100%; padding: 16px; border: none; border-radius: 16px;
+            font-weight: 700; cursor: pointer; transition: 0.3s;
+            background: linear-gradient(135deg, var(--accent), #e03e1a);
+            color: white; text-transform: uppercase;
+        }
+
+        /* NOVO RODAPÉ ESTILIZADO */
+        .nav-wrapper {
+            position: fixed; bottom: 25px; left: 50%; transform: translateX(-50%);
+            width: 90%; max-width: 420px; z-index: 9999;
+        }
+        .bottom-nav {
+            background: rgba(15, 23, 42, 0.9); backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.1); border-radius: 30px;
+            display: flex; justify-content: space-around; align-items: center; padding: 10px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.6);
+        }
+        .nav-item {
+            flex: 1; background: none; border: none; color: var(--text-dim);
+            cursor: pointer; transition: 0.3s;
+            display: flex; flex-direction: column; align-items: center; gap: 4px; position: relative;
+        }
+        .nav-item i { font-size: 1.3rem; }
+        .nav-item span { font-size: 0.7rem; font-weight: 500; }
+        .nav-item.active { color: var(--accent); }
+        
+        .badge {
+            position: absolute; top: -5px; right: 20%; background: var(--accent);
+            color: white; font-size: 0.65rem; padding: 2px 6px; border-radius: 10px; font-weight: 800;
+        }
+
+        .grid-produtos { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 20px; }
+        .prod-card { 
+            background: var(--card-bg); border: 1px solid var(--border);
+            border-radius: 22px; padding: 15px; text-align: center;
+        }
+        .prod-card img { width: 100%; height: 110px; object-fit: contain; margin-bottom: 10px; }
+        .price-tag { color: var(--accent); font-weight: 800; font-size: 1.1rem; display: block; margin: 5px 0; }
+        .prod-name { font-size: 0.8rem; color: var(--text-dim); font-weight: 600; display: block; height: 35px; overflow: hidden; }
+
+        .hidden { display: none !important; }
+        .cart-row { display: flex; justify-content: space-between; padding: 12px; background: rgba(255,255,255,0.03); border-radius: 12px; margin-bottom: 8px; border-left: 3px solid var(--accent); }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div id="sec-login" class="glass-card" style="margin-top: 50px;">
+            <div style="font-size: 3rem; color: var(--accent); margin-bottom: 10px;"><i class="fas fa-crown"></i></div>
+            <h2 style="margin-top:0">FAMÍLIA DANTAS</h2>
+            <input type="email" id="l-email" placeholder="E-mail">
+            <input type="password" id="l-pass" placeholder="Senha">
+            <button class="btn-main" onclick="handleLogin()">Entrar</button>
+            <div style="margin-top: 20px; display: flex; flex-direction: column; gap: 10px;">
+                <span onclick="showSection('sec-forgot')" style="cursor:pointer; font-size:0.8rem; color: var(--text-dim)">Esqueci minha senha</span>
+                <span onclick="showSection('sec-reg')" style="cursor:pointer; font-size:0.8rem; color: var(--accent); font-weight:600">Criar conta</span>
+            </div>
+        </div>
+
+        <div id="sec-forgot" class="glass-card hidden" style="margin-top: 50px;">
+            <h2>RECUPERAR</h2>
+            <p style="color: var(--text-dim); font-size: 0.9rem; margin-bottom: 20px;">Enviaremos um link para o seu e-mail.</p>
+            <input type="email" id="f-email" placeholder="Seu e-mail">
+            <button class="btn-main" onclick="handleResetPassword()">Enviar Link</button>
+            <p onclick="showSection('sec-login')" style="cursor:pointer; margin-top:20px; font-size:0.8rem; color: var(--text-dim)">Voltar ao login</p>
+        </div>
+
+        <div id="sec-reg" class="glass-card hidden" style="margin-top: 50px;">
+            <h2>CADASTRO</h2>
+            <input type="text" id="r-nome" placeholder="Nome completo">
+            <input type="email" id="r-email" placeholder="E-mail">
+            <input type="password" id="r-pass" placeholder="Senha">
+            <button class="btn-main" onclick="handleSignUp()">Cadastrar</button>
+            <p onclick="showSection('sec-login')" style="cursor:pointer; margin-top:20px; font-size:0.8rem; color: var(--text-dim)">Já tenho conta</p>
+        </div>
+
+        <div id="sec-store" class="hidden">
+            <div id="tab-bebidas">
+                <h3 id="txt-nome" style="margin-bottom: 20px;">Olá!</h3>
+                <div class="grid-produtos" id="lista-prods"></div>
+            </div>
+
+            <div id="tab-carrinho" class="hidden">
+                <h2>Minha Sacola</h2>
+                <div id="corpo-carrinho"></div>
+                <div class="glass-card" style="margin-top:20px">
+                    <span style="color: var(--text-dim)">Total do Pedido</span>
+                    <h2 id="total-val" style="color: var(--accent)">R$ 0,00</h2>
+                </div>
+            </div>
+
+            <div id="tab-checkout" class="hidden">
+                <h2>Finalizar</h2>
+                <div class="glass-card">
+                    <div style="font-size: 3rem; color: #22c55e; margin-bottom: 15px;"><i class="fab fa-whatsapp"></i></div>
+                    <p>Pagamento via <b>Pix</b> na entrega</p>
+                    <button class="btn-main" onclick="confirmarPedido()">Confirmar no WhatsApp</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="nav-wrapper hidden" id="nav-footer">
+        <nav class="bottom-nav">
+            <button class="nav-item active" onclick="switchTab('bebidas', this)">
+                <i class="fas fa-store"></i>
+                <span>Loja</span>
+            </button>
+            <button class="nav-item" onclick="switchTab('carrinho', this)">
+                <i class="fas fa-shopping-basket"></i>
+                <span>Sacola</span>
+                <span id="cart-count" class="badge">0</span>
+            </button>
+            <button class="nav-item" onclick="switchTab('checkout', this)">
+                <i class="fas fa-check-circle"></i>
+                <span>Fim</span>
+            </button>
+        </nav>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/12.11.0/firebase-app.js";
+        import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/12.11.0/firebase-auth.js";
+        import { getFirestore, doc, setDoc, getDoc } from "https://www.gstatic.com/firebasejs/12.11.0/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyCdcmqMZBkKtk9Cjywo1GpPfWsKNGgvmTU",
+            authDomain: "loja-de-bebidas.firebaseapp.com",
+            projectId: "loja-de-bebidas",
+            storageBucket: "loja-de-bebidas.firebasestorage.app",
+            messagingSenderId: "614877603505",
+            appId: "1:614877603505:web:f7bdb8dbab6b6ceea36490"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        let carrinho = [];
+
+        window.showSection = (id) => {
+            const secs = ['sec-login', 'sec-reg', 'sec-forgot', 'sec-store'];
+            secs.forEach(s => document.getElementById(s).classList.add('hidden'));
+            document.getElementById(id).classList.remove('hidden');
+        };
+
+        window.switchTab = (tab, btn) => {
+            ['bebidas', 'carrinho', 'checkout'].forEach(t => document.getElementById('tab-' + t).classList.add('hidden'));
+            document.getElementById('tab-' + tab).classList.remove('hidden');
+            document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+            btn.classList.add('active');
+        };
+
+        window.handleResetPassword = async () => {
+            const email = document.getElementById('f-email').value;
+            if(!email) return alert("Digite seu e-mail!");
+            try {
+                await sendPasswordResetEmail(auth, email);
+                alert("Link de recuperação enviado!");
+                showSection('sec-login');
+            } catch(e) { alert("Erro ao enviar e-mail."); }
+        };
+
+        window.handleLogin = async () => {
+            try {
+                const c = await signInWithEmailAndPassword(auth, document.getElementById('l-email').value, document.getElementById('l-pass').value);
+                const d = await getDoc(doc(db, "usuarios", c.user.uid));
+                document.getElementById('txt-nome').innerText = "Olá, " + (d.data()?.nome || "Membro");
+                showSection('sec-store');
+                document.getElementById('nav-footer').classList.remove('hidden');
+                renderShop();
+            } catch(e) { alert("Erro no login!"); }
+        };
+
+        window.handleSignUp = async () => {
+            try {
+                const c = await createUserWithEmailAndPassword(auth, document.getElementById('r-email').value, document.getElementById('r-pass').value);
+                await setDoc(doc(db, "usuarios", c.user.uid), { nome: document.getElementById('r-nome').value });
+                alert("Conta criada!"); location.reload();
+            } catch(e) { alert(e.message); }
+        };
+
+        function renderShop() {
+            const produtos = [
+                { nome: "Heineken Zero", preco: 13.00, img: "https://i.ibb.co/v6MyBkpr/D-NQ-NP-729462-MLB71310591143-082023-O.webp" },
+                { nome: "Heineken", preco: 12.00, img: "https://i.ibb.co/tPkgntpH/235f5a65c453d71ef07e0e566de74f95.jpg" },
+                { nome: "Skol", preco: 8.00, img: "https://i.ibb.co/7dK52hfv/Screenshot-20260406-023731-3.jpg" },
+                { nome: "Original", preco: 10.00, img: "https://i.ibb.co/S4y09bKv/Screenshot-20260406-023829.png" },
+                { nome: "Amstel", preco: 12.00, img: "https://i.ibb.co/b5r16hP4/25a8e528f1fc51c2408bab4bfe09cd36.jpg" },
+                { nome: "Coca-Cola", preco: 8.00, img: "https://i.ibb.co/23SMc09S/Screenshot-20260406-025214-2.jpg" },
+                { nome: "Coca-Cola Zero", preco: 8.00, img: "https://i.ibb.co/FqNk1jdB/images.jpg" },
+                { nome: "Guaraná", preco: 8.00, img: "https://i.ibb.co/mQpF7YF/Screenshot-20260406-023152.png" }
+            ];
+
+            document.getElementById('lista-prods').innerHTML = produtos.map(p => `
+                <div class="prod-card">
+                    <img src="${p.img}">
+                    <span class="prod-name">${p.nome}</span>
+                    <span class="price-tag">R$ ${p.preco.toFixed(2)}</span>
+                    <button class="btn-main" style="padding:8px; font-size:0.65rem;" onclick="add('${p.nome}', ${p.preco})">Adicionar</button>
+                </div>`).join('');
+        }
+
+        window.add = (n, p) => {
+            carrinho.push({n, p});
+            document.getElementById('cart-count').innerText = carrinho.length;
+            document.getElementById('corpo-carrinho').innerHTML = carrinho.map(i => `
+                <div class="cart-row">
+                    <span>${i.n}</span>
+                    <b>R$ ${i.p.toFixed(2)}</b>
+                </div>`).join('');
+            const t = carrinho.reduce((a, b) => a + b.p, 0);
+            document.getElementById('total-val').innerText = `R$ ${t.toFixed(2)}`;
+        };
+
+        window.confirmarPedido = () => { 
+            if(carrinho.length === 0) return alert("Sacola vazia!");
+            const lista = carrinho.map(i => i.n).join(', ');
+            const total = document.getElementById('total-val').innerText;
+            const msg = `Olá Família Dantas! Gostaria de pedir: ${lista}. Total: ${total}`;
+            window.open(`https://wa.me/5511999999999?text=${encodeURIComponent(msg)}`);
+        };
+    </script>
+</body>
+</html>
